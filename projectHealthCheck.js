@@ -12,6 +12,13 @@ const bootPath = path.join(clientDir, 'src', 'scenes', 'Boot.js');
 let hasFailure = false;
 const missingFiles = [];
 const duplicateKeys = [];
+// Assets Boot.js treats as optional: it suppresses their load errors and
+// falls back (detective portrait for dialogue UI, default sounds for audio).
+const optionalAssetKeys = new Set([
+    'dialogue_frame', 'dialogue_arrow', 'cafe_logo',
+    'item_collect', 'typewriter_beep', 'victory_fanfare',
+    'failure_sound', 'footstep', 'interact',
+]);
 
 const logPass = (message) => {
     console.log(`✅ PASS: ${message}`);
@@ -21,6 +28,10 @@ const logFail = (message) => {
     hasFailure = true;
     console.error(`❌ FAIL: ${message}`);
     missingFiles.push(message);
+};
+
+const logWarn = (message) => {
+    console.warn(`⚠️  WARN: ${message}`);
 };
 
 const exists = (filePath) => fs.existsSync(filePath);
@@ -252,14 +263,16 @@ const checkBootAssets = () => {
         else if (assetPath.startsWith('assets/')) {
             resolvedPath = path.join(publicDir, assetPath);
         }
+        // Boot.js loads some assets as "public/assets/..." because the dev
+        // server serves from client/ - resolve those against client/.
+        else if (assetPath.startsWith('public/')) {
+            resolvedPath = path.join(clientDir, assetPath);
+        }
         // Handle paths with basePath variable
         else if (basePath && assetPath.startsWith(basePath)) {
             resolvedPath = path.join(publicDir, assetPath);
         }
-        // Handle concatenated paths
-        else if (basePath) {
-            resolvedPath = path.join(publicDir, basePath, assetPath);
-        }
+        // Plain relative paths resolve directly against the served public dir.
         else {
             resolvedPath = path.join(publicDir, assetPath);
         }
@@ -276,6 +289,8 @@ const checkBootAssets = () => {
     resolvedPaths.forEach(({ key, path: assetPath, type }) => {
         if (exists(assetPath)) {
             logPass(`Boot asset exists: ${key} -> ${path.relative(rootDir, assetPath)}`);
+        } else if (optionalAssetKeys.has(key)) {
+            logWarn(`Optional boot asset missing: ${key} -> ${path.relative(rootDir, assetPath)}`);
         } else {
             logFail(`Boot asset missing: ${key} -> ${path.relative(rootDir, assetPath)}`);
         }

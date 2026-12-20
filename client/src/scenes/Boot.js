@@ -58,11 +58,11 @@ export default class Boot extends Phaser.Scene {
         // -- CORE ASSETS --
         // -- CORE ASSETS --
         // Load the split JSON map (optimized for webgl)
-        // Path: public/assets/maps/victorian/city_map_split.json (server serves from client/ root)
-        this.load.tilemapTiledJSON('city_map', 'public/assets/maps/victorian/city_map_split.json');
+        // Path: assets/maps/victorian/city_map_split.json (Vite serves client/public at /)
+        this.load.tilemapTiledJSON('city_map', 'assets/maps/victorian/city_map_split.json');
 
         // Tileset Images (Key must match 'name' in TMX/JSON for auto-matching, or we map manually)
-        const path = 'public/assets/maps/victorian/';
+        const path = 'assets/maps/victorian/';
 
         // Load split terrain chunks (0 to 7)
         for (let i = 0; i < 8; i++) {

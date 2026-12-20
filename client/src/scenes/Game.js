@@ -2904,7 +2904,7 @@ this.questSystem.events.on('quest-update', (activeQuest) => {
         // Import COLOR_MANIFEST dynamically
         let COLOR_MANIFEST;
         try {
-            const manifestModule = await import('/public/assets/COLOR_MANIFEST.js');
+            const manifestModule = await import('/assets/COLOR_MANIFEST.js');
             COLOR_MANIFEST = manifestModule.COLOR_MANIFEST;
         } catch (e) {
             console.warn('COLOR_MANIFEST.js not found, using fallback:', e);

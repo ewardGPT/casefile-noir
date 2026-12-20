@@ -455,7 +455,7 @@ export default class StartMenu extends Phaser.Scene {
             
             let report;
             report = await validateTiledMap({
-                    mapUrl: "public/assets/maps/victorian/city_map_split.json",
+                    mapUrl: "assets/maps/victorian/city_map_split.json",
                     onProgress: (p) => {
                     // Safety: Check scene is still active before updating Text
                     // #region agent log
