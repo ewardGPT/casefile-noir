@@ -43,7 +43,11 @@ export default defineConfig({
 
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      // Containerized CI cannot create the user namespace Firefox's sandbox needs.
+      use: {
+        ...devices['Desktop Firefox'],
+        firefoxUserPrefs: { 'security.sandbox.content.level': 0 },
+      },
     },
 
     {
