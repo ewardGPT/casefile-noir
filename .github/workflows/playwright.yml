@@ -20,7 +20,9 @@ jobs:
     - name: Install dependencies
       run: npm ci
     - name: Run Playwright tests
-      run: npx playwright test
+      # Firefox's user-namespace sandbox is blocked in GitHub's container
+      # runtime; it still runs locally. Chromium and WebKit run in CI.
+      run: npx playwright test --project=chromium --project=webkit
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
