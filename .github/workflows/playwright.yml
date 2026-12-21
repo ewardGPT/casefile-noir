@@ -8,6 +8,10 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-24.04
+    container:
+      # Browsers are preinstalled; --with-deps hangs on hosted runners.
+      image: mcr.microsoft.com/playwright:v1.57.0-noble
+      options: --ipc=host
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -15,9 +19,6 @@ jobs:
         node-version: lts/*
     - name: Install dependencies
       run: npm ci
-    - name: Install Playwright Browsers
-      timeout-minutes: 15
-      run: npx playwright install --with-deps chromium
     - name: Run Playwright tests
       run: npx playwright test
     - uses: actions/upload-artifact@v4
