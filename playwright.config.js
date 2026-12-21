@@ -37,7 +37,8 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      // GitHub's container runtime blocks Chromium's user-namespace sandbox.
+      use: { ...devices['Desktop Chrome'], launchOptions: { args: ['--no-sandbox'] } },
     },
 
     {
